@@ -1,0 +1,434 @@
+<title>Baruro — Saveurs Mexicaines</title>
+<style>
+  :root{
+    --bg: #FFFFFF;
+    --bg-soft: #FDF5FA;
+    --surface: #FFFFFF;
+    --ink: #111111;
+    --ink-soft: #4A4441;
+    --border: rgba(17,17,17,.11);
+    --pink: #FD5EA6;
+    --pink-soft: #ED89C0;
+    --pink-wash: #FCE4F0;
+    --ink-on-pink: #ffffff;
+    --shadow: rgba(17,17,17,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #17110F;
+      --bg-soft: #1D1613;
+      --surface: #221A17;
+      --ink: #F5EFE9;
+      --ink-soft: #CBBFB7;
+      --border: rgba(245,239,233,.15);
+      --pink: #FF7CBB;
+      --pink-soft: #E8A0C6;
+      --pink-wash: #2E1B26;
+      --ink-on-pink: #1B1210;
+      --shadow: rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #17110F; --bg-soft: #1D1613; --surface: #221A17; --ink: #F5EFE9; --ink-soft: #CBBFB7;
+    --border: rgba(245,239,233,.15); --pink: #FF7CBB; --pink-soft: #E8A0C6; --pink-wash: #2E1B26; --ink-on-pink: #1B1210; --shadow: rgba(0,0,0,.45);
+  }
+  :root[data-theme="light"]{
+    --bg: #FFFFFF; --bg-soft: #FDF5FA; --surface: #FFFFFF; --ink: #111111; --ink-soft: #4A4441;
+    --border: rgba(17,17,17,.11); --pink: #FD5EA6; --pink-soft: #ED89C0; --pink-wash: #FCE4F0; --ink-on-pink: #ffffff; --shadow: rgba(17,17,17,.14);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg{ max-width: 100%; display: block; }
+  a{ color: inherit; }
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+
+  h1, h2, h3{
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+    color: var(--ink);
+  }
+  .eyebrow{
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .78rem;
+    color: var(--pink);
+  }
+  .pink{ color: var(--pink); }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px clamp(20px, 5vw, 56px);
+    gap: 14px 24px;
+    flex-wrap: wrap;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .logo-mark{ width: 34px; height: 34px; color: var(--pink); flex-shrink:0; }
+  .logo-text{ display:flex; flex-direction:column; line-height:1.1; }
+  .logo-word{ font-weight:800; font-size:1.32rem; color:var(--ink); }
+  .logo-sub{ font-size:.66rem; text-transform:uppercase; letter-spacing:.14em; color:var(--pink); font-weight:800; }
+  .links{ display:flex; gap:26px; list-style:none; margin:0; padding:0; font-weight:700; font-size:.96rem; }
+  .links a{ text-decoration:none; position:relative; padding: 4px 0; }
+  .links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--pink);
+    transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+  }
+  .links a:hover::after{ transform: scaleX(1); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--pink); color: var(--ink-on-pink);
+    padding: 12px 22px; border-radius: 999px; text-decoration:none;
+    font-weight:800; font-size:.92rem; white-space:nowrap;
+    box-shadow: 0 6px 16px -6px var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+    border: none; cursor: pointer;
+  }
+  .btn:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px -6px var(--shadow); }
+  .btn-outline{
+    background: transparent; color: var(--ink); border: 2px solid var(--ink);
+    box-shadow:none;
+  }
+  .btn-outline:hover{ border-color: var(--pink); color: var(--pink); transform: translateY(-2px); }
+
+  /* ---------- hero ---------- */
+  .hero{ padding: clamp(48px, 8vw, 92px) 0 clamp(56px, 7vw, 80px); }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 64px); align-items:center;
+  }
+  .hero h1{ font-size: clamp(2.5rem, 5.2vw, 4rem); line-height: 1.04; }
+  .hero p.lead{ font-size: 1.14rem; color: var(--ink-soft); max-width: 46ch; margin-top:16px; }
+  .hero-ctas{ display:flex; gap:14px; margin-top: 28px; flex-wrap: wrap; }
+
+  .plate-stack{ position:relative; height: clamp(280px,32vw,380px); }
+  .plate{
+    position:absolute; border-radius: 50%; aspect-ratio:1;
+    box-shadow: 0 24px 44px -18px var(--shadow);
+    border: 6px solid var(--surface);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .plate svg{ width:46%; height:46%; }
+  .plate-a{ width: 64%; top: 0; left: 6%; background: var(--pink-wash); transform: rotate(-6deg); z-index:2; }
+  .plate-b{ width: 50%; bottom: 0; right: 2%; background: var(--pink); transform: rotate(8deg); z-index:1; }
+  .plate-a svg{ color: var(--pink); }
+  .plate-b svg{ color: var(--ink-on-pink); }
+
+  /* ---------- section shells ---------- */
+  section{ padding: clamp(48px, 7vw, 84px) 0; }
+  .section-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom: clamp(28px, 4vw, 44px); }
+  .section-head h2{ font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-top:6px; max-width: 34ch; }
+  .see-more{ font-weight:800; text-decoration:none; color: var(--pink); white-space:nowrap; }
+  .see-more:hover{ text-decoration:underline; }
+  .band{ background: var(--bg-soft); }
+
+  /* ---------- card grid (recipes + videos) ---------- */
+  .card-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px 20px; }
+  .card{ text-decoration:none; color:var(--ink); display:flex; flex-direction:column; transition: transform .2s ease; }
+  .card:hover{ transform: translateY(-5px); }
+  .card:hover .thumb{ box-shadow: 0 18px 32px -14px var(--shadow); }
+  .thumb{
+    aspect-ratio: 1; border-radius: 18px; overflow:hidden; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 8px 20px -12px var(--shadow);
+    transition: box-shadow .2s ease;
+  }
+  .thumb svg{ width:38%; height:38%; }
+  .card h3{ font-size: 1.06rem; font-weight:800; margin-top:14px; line-height:1.3; }
+  .card.tone-a h3{ color: var(--pink); }
+  .card .desc{ font-size:.88rem; color: var(--ink-soft); margin-top:6px; }
+  .meta{
+    display:inline-flex; align-items:center; gap:6px; margin-top:10px;
+    font-size:.78rem; font-weight:700; color: var(--ink-soft);
+  }
+  .meta svg{ width:14px; height:14px; }
+
+  /* ---------- about ---------- */
+  .about-panel{
+    display:grid; grid-template-columns: .82fr 1.18fr;
+    border: 1px solid var(--border); border-radius: 22px; overflow:hidden;
+    background: var(--surface);
+  }
+  .about-side{
+    background: var(--pink); color: var(--ink-on-pink);
+    padding: clamp(28px,4vw,40px); display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px; justify-content:center;
+  }
+  .about-side .eyebrow{ color: var(--ink-on-pink); opacity:.85; }
+  .avatar{
+    width: 128px; height:128px; border-radius:50%; background: var(--ink-on-pink);
+    display:flex; align-items:center; justify-content:center; color: var(--pink);
+    box-shadow: 0 10px 24px -10px rgba(0,0,0,.35);
+  }
+  .avatar svg{ width:58%; height:58%; }
+  .about-side h3{ color: var(--ink-on-pink); font-size:1.3rem; }
+  .about-copy{ padding: clamp(28px,4vw,44px); }
+  .about-copy p{ color: var(--ink-soft); margin-top:14px; }
+  .about-copy p:first-child{ margin-top:0; font-size:1.12rem; color: var(--ink); font-weight:600; }
+
+  /* ---------- cta band ---------- */
+  .cta-band{
+    background: var(--pink); color: var(--ink-on-pink); border-radius: 24px; padding: clamp(32px,5vw,52px);
+    display:flex; align-items:center; justify-content:space-between; gap: 24px; flex-wrap:wrap;
+  }
+  .cta-band h2{ color: var(--ink-on-pink); font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .cta-band p{ color: color-mix(in srgb, var(--ink-on-pink) 85%, transparent); margin-top:8px; max-width: 42ch; }
+  .cta-band .btn{ background: var(--ink-on-pink); color: var(--pink); }
+
+  footer{ border-top: 1px solid var(--border); padding: 36px 0 44px; }
+  .foot-grid{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; }
+  .foot-links{ display:flex; gap:22px; list-style:none; padding:0; margin:0; flex-wrap:wrap; font-weight:700; }
+  .foot-links a{ text-decoration:none; color: var(--ink-soft); font-size:.92rem; }
+  .foot-links a:hover{ color: var(--pink); }
+  .copyright{ color: var(--ink-soft); font-size:.82rem; margin-top: 20px; }
+
+  .reveal{ opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .plate-stack{ order:-1; }
+    .card-grid{ grid-template-columns: repeat(2,1fr); }
+    .about-panel{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px){
+    .card-grid{ grid-template-columns: repeat(2,1fr); gap:16px; }
+    .cta-band{ flex-direction:column; align-items:flex-start; }
+    .links{ order:3; width:100%; justify-content:center; gap:16px; font-size:.88rem; }
+  }
+</style>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="currentColor">
+          <circle cx="20" cy="6" r="4.2"/>
+          <circle cx="20" cy="34" r="4.2"/>
+          <circle cx="6" cy="20" r="4.2"/>
+          <circle cx="34" cy="20" r="4.2"/>
+          <circle cx="10.5" cy="10.5" r="3.4"/>
+          <circle cx="29.5" cy="10.5" r="3.4"/>
+          <circle cx="10.5" cy="29.5" r="3.4"/>
+          <circle cx="29.5" cy="29.5" r="3.4"/>
+          <circle cx="20" cy="20" r="5.4"/>
+        </g>
+      </svg>
+      <span class="logo-text">
+        <span class="logo-word">Baruro</span>
+        <span class="logo-sub">Saveurs&nbsp;Mexicaines</span>
+      </span>
+    </a>
+    <ul class="links">
+      <li><a href="#recettes">Recettes</a></li>
+      <li><a href="#videos">Vidéos</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="https://www.youtube.com/@barurosaveursmexicaines6083?sub_confirmation=1" target="_blank" rel="noopener">S'abonner</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Chaîne YouTube · Cuisine mexicaine</p>
+        <h1>La cuisine mexicaine, <span class="pink">racontée</span> en français.</h1>
+        <p class="lead">Tacos, moles, salsas, tamales et antojitos : Baruro décortique les recettes mexicaines authentiques, étape par étape, pour cuisiner le Mexique depuis votre cuisine — où que vous soyez dans la francophonie.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">Voir la chaîne</a>
+          <a class="btn btn-outline" href="#recettes">Explorer les recettes</a>
+        </div>
+      </div>
+      <div class="plate-stack">
+        <div class="plate plate-a">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 8c-10 0-20 9-20 24 0 12 7 22 15 22 5 0 8-3 8-8 0-4-2-6-2-10 0-8 8-10 8-18 0-6-4-10-9-10z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="plate plate-b">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 30c0-3 3-5 24-5s24 2 24 5-11 20-24 20S8 33 8 30z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M13 29c3-9 12-15 19-15s16 6 19 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recettes" class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Le garde-manger</p>
+          <h2>Quatre familles de recettes, un seul objectif&nbsp;: comprendre le Mexique à table.</h2>
+        </div>
+        <a class="see-more" href="https://www.youtube.com/@barurosaveursmexicaines6083/videos" target="_blank" rel="noopener">Voir sur YouTube →</a>
+      </div>
+      <div class="card-grid">
+        <a class="card tone-a reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--pink-wash);">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M8 30c0-3 3-5 24-5s24 2 24 5-11 20-24 20S8 33 8 30z" stroke="var(--pink)" stroke-width="3" stroke-linejoin="round"/><path d="M13 29c3-9 12-15 19-15s16 6 19 15" stroke="var(--pink)" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Tacos &amp; Antojitos</h3>
+          <p class="desc">Al pastor, carnitas, tacos de canasta, quesadillas de comal.</p>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Street food</span>
+        </a>
+        <a class="card reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--pink);">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M40 8c-10 0-20 9-20 24 0 12 7 22 15 22 5 0 8-3 8-8 0-4-2-6-2-10 0-8 8-10 8-18 0-6-4-10-9-10z" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Salsas &amp; Moles</h3>
+          <p class="desc">Des salsas fraîches aux moles complexes à vingt ingrédients.</p>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Fondamentaux</span>
+        </a>
+        <a class="card tone-a reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--pink-wash);">
+            <svg viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="32" rx="22" ry="14" stroke="var(--pink)" stroke-width="3"/><path d="M14 32c0-4 8-7 18-7s18 3 18 7" stroke="var(--pink)" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Maïs &amp; Tamales</h3>
+          <p class="desc">Nixtamalisation, masa, tamales et tortillas faites main.</p>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Technique</span>
+        </a>
+        <a class="card reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--pink);">
+            <svg viewBox="0 0 64 64" fill="none"><rect x="16" y="16" width="32" height="32" rx="16" stroke="white" stroke-width="3"/><path d="M24 32h16M32 24v16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Douceurs &amp; Boissons</h3>
+          <p class="desc">Churros, flan napolitano, horchata, agua de jamaica.</p>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Postres</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Sur la chaîne</p>
+          <h2>Un aperçu des thématiques abordées en vidéo.</h2>
+        </div>
+        <a class="see-more" href="https://www.youtube.com/@barurosaveursmexicaines6083/videos" target="_blank" rel="noopener">Toutes les vidéos →</a>
+      </div>
+      <div class="card-grid">
+        <a class="card reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--ink);">
+            <svg viewBox="0 0 24 24" fill="var(--pink)"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <h3>Tacos al pastor comme à Mexico</h3>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>Vidéo</span>
+        </a>
+        <a class="card tone-a reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--ink);">
+            <svg viewBox="0 0 24 24" fill="var(--pink)"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <h3>Mole poblano, pas à pas</h3>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>Vidéo</span>
+        </a>
+        <a class="card reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--ink);">
+            <svg viewBox="0 0 24 24" fill="var(--pink)"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <h3>Nixtamaliser son maïs chez soi</h3>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>Vidéo</span>
+        </a>
+        <a class="card tone-a reveal" href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">
+          <div class="thumb" style="background: var(--ink);">
+            <svg viewBox="0 0 24 24" fill="var(--pink)"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <h3>Churros croustillants, chocolat épicé</h3>
+          <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>Vidéo</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos" class="band">
+    <div class="wrap">
+      <div class="about-panel reveal">
+        <div class="about-side">
+          <p class="eyebrow">À propos</p>
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          </div>
+          <h3>Baruro</h3>
+        </div>
+        <div class="about-copy">
+          <p>La cuisine mexicaine mérite d'être comprise, pas seulement copiée.</p>
+          <p>Chaque vidéo prend le temps d'expliquer les techniques, les ingrédients et les histoires derrière les plats : pourquoi tel chile plutôt qu'un autre, pourquoi le comal change la texture d'une tortilla, pourquoi un mole demande des heures et non des minutes.</p>
+          <p>L'objectif n'est pas de simplifier la cuisine mexicaine pour un public francophone, mais de lui donner les clés pour la cuisiner vraiment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h2>Prêt·e à cuisiner le Mexique&nbsp;?</h2>
+          <p>Abonnez-vous à la chaîne pour ne manquer aucune recette, et retrouvez tous les épisodes en un clic.</p>
+        </div>
+        <a class="btn" href="https://www.youtube.com/@barurosaveursmexicaines6083?sub_confirmation=1" target="_blank" rel="noopener">S'abonner sur YouTube</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" style="width:26px;height:26px;" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="currentColor">
+          <circle cx="20" cy="6" r="4.2"/><circle cx="20" cy="34" r="4.2"/><circle cx="6" cy="20" r="4.2"/><circle cx="34" cy="20" r="4.2"/>
+          <circle cx="10.5" cy="10.5" r="3.4"/><circle cx="29.5" cy="10.5" r="3.4"/><circle cx="10.5" cy="29.5" r="3.4"/><circle cx="29.5" cy="29.5" r="3.4"/>
+          <circle cx="20" cy="20" r="5.4"/>
+        </g>
+      </svg>
+      <span class="logo-word" style="font-size:1.1rem;">Baruro</span>
+    </a>
+    <ul class="foot-links">
+      <li><a href="#recettes">Recettes</a></li>
+      <li><a href="#videos">Vidéos</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="https://www.youtube.com/@barurosaveursmexicaines6083" target="_blank" rel="noopener">YouTube</a></li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <p class="copyright">© <span id="year"></span> Baruro Saveurs Mexicaines. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .15 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
